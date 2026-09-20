@@ -1,64 +1,64 @@
 "use client";
 
-import { useEffect } from "react";
-import Navbar from "@/components/Navbar";
+import React, { useEffect } from "react";
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import Testimonials from "@/components/Testimonials";
-import SocialGrid from "@/components/SocialGrid";
-import Booking from "@/components/Booking";
+import Services from "@/components/Services";
+import WhyTrustUs from "@/components/WhyTrustUs";
+import Reviews from "@/components/Reviews";
+import About from "@/components/About";
+import CtaBanner from "@/components/CtaBanner";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import MobileStickyBar from "@/components/MobileStickyBar";
 
 export default function Home() {
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            // Also reveal nested reveal items if the parent container intersected
-            const nested = entry.target.querySelectorAll(
-              ".reveal, .reveal-left, .reveal-right"
-            );
-            nested.forEach((el, index) => {
-              setTimeout(() => {
-                el.classList.add("visible");
-              }, index * 80);
-            });
-          }
-        });
-      },
-      {
-        threshold: 0.02,
-        rootMargin: "50px 0px 50px 0px",
-      }
-    );
+    // Scroll reveal observer
+    const observerCallback: IntersectionObserverCallback = (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target);
+        }
+      });
+    };
 
-    const elements = document.querySelectorAll(
-      "section, .reveal, .reveal-left, .reveal-right"
-    );
-    elements.forEach((el) => observer.observe(el));
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px 0px -50px 0px",
+      threshold: 0.1,
+    };
 
-    return () => observer.disconnect();
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    const revealElements = document.querySelectorAll(".reveal, .reveal-scale");
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      revealElements.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <>
-      <Navbar />
-      <main>
+    <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary selection:text-primary-foreground">
+      <Header />
+      <main className="flex-grow">
         <Hero />
-        <About />
-        <Services />
         <Portfolio />
-        <WhyChooseUs />
-        <Testimonials />
-        <SocialGrid />
-        <Booking />
+        <Services />
+        <WhyTrustUs />
+        <Reviews />
+        <About />
+        <CtaBanner />
+        <Contact />
       </main>
       <Footer />
-    </>
+      <WhatsAppFloat />
+      <MobileStickyBar />
+    </div>
   );
 }

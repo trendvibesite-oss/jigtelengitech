@@ -9,42 +9,40 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivory: {
-          DEFAULT: "#FAF7F0",
-          dark: "#F0EBE0",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        primary: {
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
         },
-        charcoal: {
-          DEFAULT: "#1A1614",
-          mid: "#2C2520",
-          light: "#3D3530",
-          muted: "#8C7B70",
+        secondary: {
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
         },
-        gold: {
-          DEFAULT: "#C9A96E",
-          light: "#E8C87A",
-          dark: "#A07840",
+        accent: {
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
         },
-        blush: {
-          DEFAULT: "#E8D5C4",
-          mid: "#D4B8A0",
-          dark: "#B89880",
+        muted: {
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
         },
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
+        },
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
-        sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-plus-jakarta-sans)", "Arial", "sans-serif"],
       },
-      letterSpacing: {
-        luxury: "0.2em",
-      },
-      boxShadow: {
-        "gold-sm": "0 4px 16px rgba(201, 169, 110, 0.25)",
-        "gold-md": "0 8px 32px rgba(201, 169, 110, 0.35)",
-        luxury: "0 32px 80px rgba(26, 22, 20, 0.2)",
+      borderRadius: {
+        lg: "var(--radius)",
       },
     },
   },
-  safelist: ["h-56", "h-96", "h-[224px]", "h-[384px]"],
   plugins: [],
 };
 export default config;

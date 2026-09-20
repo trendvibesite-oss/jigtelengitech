@@ -1,49 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plus-jakarta-sans",
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1A1614",
+  themeColor: "#fef9f5",
 };
 
 export const metadata: Metadata = {
-  title: "Kumar Photo Zone — Wedding Photography in Gandhinagar",
+  metadataBase: new URL("https://littletots-lq4ww23.public.builtwithrocket.new"),
+  title: "Little Tots Photography – Best Baby Studio Gandhinagar",
   description:
-    "Kumar Photo Zone captures timeless wedding stories in Gandhinagar, Gujarat — photography, cinematography, pre-wedding shoots, albums, and frames.",
+    "Little Tots Photography in Gandhinagar specializes in newborn, baby, maternity, and family photoshoots. Book your session today — safe, creative, and professional.",
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Kumar Photo Zone — Wedding Photography in Gandhinagar",
-    description:
-      "Capturing love stories with timeless elegance in Gandhinagar, Gujarat.",
-    url: "https://kumarphotozone-c1jww35.public.builtwithrocket.new/homepage",
-    siteName: "Kumar Photo Zone",
+    title: "Little Tots Photography",
+    description: "Newborn, Baby, Maternity & Family Photography in Gandhinagar",
+    url: "https://littletots-lq4ww23.public.builtwithrocket.new/",
+    siteName: "Little Tots Photography",
+    images: [
+      {
+        url: "/assets/images/littletots/littletots_img_0_167650992604.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Little Tots Photography Studio Gandhinagar",
+      },
+    ],
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kumar Photo Zone — Wedding Photography in Gandhinagar",
-    description:
-      "Capturing love stories with timeless elegance in Gandhinagar, Gujarat.",
+    title: "Little Tots Photography",
+    description: "Newborn, Baby, Maternity & Family Photography in Gandhinagar",
+    images: ["/assets/images/littletots/littletots_img_0_167650992604.jpg"],
   },
 };
 
@@ -52,38 +52,44 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLdLocalBusiness = {
+  const jsonLdStudio = {
     "@context": "https://schema.org",
     "@type": "PhotographyBusiness",
-    name: "Kumar Photo Zone",
+    name: "Little Tots Photography",
+    image: "/assets/images/littletots/littletots_logo.png",
     description:
-      "Wedding photography, pre-wedding shoots, cinematic films, and visual storytelling in Gandhinagar, Gujarat.",
-    telephone: "+919876500000",
+      "Best Baby Photography Studio in Gandhinagar. Newborn, infant, kids, maternity, and family photoshoots.",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Gandhinagar",
+      streetAddress: "C - 09, 10 - Radhe Arcade, Near SBI Bank",
+      addressLocality: "Kudasan, Gandhinagar",
       addressRegion: "Gujarat",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "23.2156",
-      longitude: "72.6369",
+      latitude: "23.1873",
+      longitude: "72.6289",
     },
-    priceRange: "₹₹₹",
-    image: "/assets/images/app_logo.png",
-    url: "https://kumarphotozone-c1jww35.public.builtwithrocket.new/homepage",
+    telephone: "+918758920027",
+    openingHours: "Mo-Sa 10:00-18:00, Su 11:00-16:00",
+    priceRange: "₹₹",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "200",
+    },
   };
 
   return (
-    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
+    <html lang="en" className={plusJakartaSans.variable}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLocalBusiness) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdStudio) }}
         />
       </head>
-      <body className="antialiased bg-ivory text-charcoal selection:bg-gold selection:text-charcoal">
+      <body className="antialiased bg-background text-foreground font-sans">
         {children}
       </body>
     </html>

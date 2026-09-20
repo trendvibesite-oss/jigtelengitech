@@ -1,322 +1,234 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { portfolioItems, PortfolioItem } from "@/data/kpzContent";
 
-const categories = [
-  "All",
-  "Weddings",
-  "Pre-Weddings",
-  "Candid",
-  "Cinematic",
-  "Albums",
-] as const;
+interface PortfolioItem {
+  id: number;
+  category: "Newborn" | "Kids" | "Maternity" | "Family";
+  title: string;
+  src: string;
+  spanClass: string;
+  aspectClass: string;
+  delay: string;
+}
+
+const portfolioData: PortfolioItem[] = [
+  {
+    id: 1,
+    category: "Newborn",
+    title: "Newborn baby sleeping on soft white blanket in studio, warm gentle light, peaceful expression",
+    src: "/assets/images/littletots/littletots_img_3_171439592129.jpg",
+    spanClass: "col-span-2 lg:col-span-2 row-span-2",
+    aspectClass: "min-h-[280px] h-full",
+    delay: "0ms",
+  },
+  {
+    id: 2,
+    category: "Kids",
+    title: "Happy toddler girl laughing in bright studio, pink backdrop, joyful candid moment",
+    src: "/assets/images/littletots/littletots_img_4_166973801597.jpg",
+    spanClass: "col-span-1",
+    aspectClass: "aspect-square",
+    delay: "80ms",
+  },
+  {
+    id: 3,
+    category: "Maternity",
+    title: "Expecting mother in flowing white dress, soft natural light studio, maternity portrait",
+    src: "/assets/images/littletots/littletots_gen_5_13740548c-17.png",
+    spanClass: "col-span-1",
+    aspectClass: "aspect-square",
+    delay: "160ms",
+  },
+  {
+    id: 4,
+    category: "Family",
+    title: "Family of four smiling together outdoors, golden hour soft bokeh background",
+    src: "/assets/images/littletots/littletots_img_6_162997660711.jpg",
+    spanClass: "col-span-2 lg:col-span-2",
+    aspectClass: "aspect-[16/7]",
+    delay: "240ms",
+  },
+  {
+    id: 5,
+    category: "Newborn",
+    title: "Baby boy in cute outfit sitting in wicker basket, studio props, soft pastel tones",
+    src: "/assets/images/littletots/littletots_img_7_167271111887.jpg",
+    spanClass: "col-span-1",
+    aspectClass: "aspect-square",
+    delay: "0ms",
+  },
+  {
+    id: 6,
+    category: "Kids",
+    title: "Young children playing in garden, candid photography, bright natural colours",
+    src: "/assets/images/littletots/littletots_gen_8_17946f083-17.png",
+    spanClass: "col-span-1",
+    aspectClass: "aspect-square",
+    delay: "80ms",
+  },
+  {
+    id: 7,
+    category: "Family",
+    title: "Couple holding newborn baby gently in hospital room, emotional family moment",
+    src: "/assets/images/littletots/littletots_img_9_158889094973.jpg",
+    spanClass: "col-span-2 lg:col-span-2",
+    aspectClass: "aspect-[16/7]",
+    delay: "160ms",
+  },
+  {
+    id: 8,
+    category: "Maternity",
+    title: "Pregnant woman sitting gracefully in garden, floral dress, maternity glow portrait",
+    src: "/assets/images/littletots/littletots_img_10_170982315713.jpg",
+    spanClass: "col-span-1",
+    aspectClass: "aspect-square",
+    delay: "240ms",
+  },
+  {
+    id: 9,
+    category: "Kids",
+    title: "Two siblings hugging and laughing, candid kids photography, warm natural light",
+    src: "/assets/images/littletots/littletots_gen_11_161967495-17.png",
+    spanClass: "col-span-1",
+    aspectClass: "aspect-square",
+    delay: "0ms",
+  },
+];
+
+const categories = ["All", "Newborn", "Kids", "Maternity", "Family"] as const;
 
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
-  const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(
-    null
-  );
+  const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
 
   const filteredItems =
     activeCategory === "All"
-      ? portfolioItems
-      : portfolioItems.filter((item) => item.category === activeCategory);
-
-  const openLightbox = (index: number) => {
-    setActiveLightboxIndex(index);
-  };
-
-  const closeLightbox = () => {
-    setActiveLightboxIndex(null);
-  };
-
-  const nextImage = useCallback(() => {
-    if (activeLightboxIndex !== null) {
-      setActiveLightboxIndex((prev) =>
-        prev !== null ? (prev + 1) % filteredItems.length : 0
-      );
-    }
-  }, [activeLightboxIndex, filteredItems.length]);
-
-  const prevImage = useCallback(() => {
-    if (activeLightboxIndex !== null) {
-      setActiveLightboxIndex((prev) =>
-        prev !== null
-          ? (prev - 1 + filteredItems.length) % filteredItems.length
-          : 0
-      );
-    }
-  }, [activeLightboxIndex, filteredItems.length]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeLightboxIndex === null) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowRight") nextImage();
-      if (e.key === "ArrowLeft") prevImage();
-    };
-
-    if (activeLightboxIndex !== null) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "";
-    }
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeLightboxIndex, nextImage, prevImage]);
-
-  // For the 'All' tab, group items into 3 columns matching the reference layout:
-  // Col 1: items 1, 2, 3
-  // Col 2: items 4, 5, 6
-  // Col 3: items 7, 8, 9
-  const column1 = portfolioItems.slice(0, 3);
-  const column2 = portfolioItems.slice(3, 6);
-  const column3 = portfolioItems.slice(6, 9);
-
-  const renderCard = (item: PortfolioItem, originalIndex: number) => {
-    const isTall = item.id === 1 || item.id === 4;
-    return (
-      <div
-        key={item.id}
-        onClick={() => openLightbox(originalIndex)}
-        className="cursor-pointer group relative overflow-hidden rounded-xl mb-4 transition-all duration-300 hover:shadow-2xl"
-      >
-        <div
-          className={`relative overflow-hidden img-zoom ${
-            isTall ? "h-96" : "h-56"
-          }`}
-          style={{ height: isTall ? "384px" : "224px" }}
-        >
-          <Image
-            src={item.src}
-            alt={item.alt}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover grayscale-reveal transition-all duration-700"
-            priority
-          />
-          {/* Hover overlay with title & expand icon */}
-          <div
-            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(26,22,20,0.85) 0%, transparent 60%)",
-            }}
-          >
-            <div className="flex items-center justify-between w-full">
-              <span className="text-ivory text-sm font-display font-light">
-                {item.title}
-              </span>
-              <div
-                className="w-8 h-8 rounded-full flex items-center justify-center"
-                style={{
-                  background: "rgba(201,169,110,0.2)",
-                  border: "1px solid rgba(201,169,110,0.4)",
-                }}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#C9A96E"
-                  strokeWidth="2"
-                  className="w-3 h-3"
-                >
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  };
+      ? portfolioData
+      : portfolioData.filter((item) => item.category === activeCategory);
 
   return (
-    <section
-      id="portfolio"
-      className="py-24 lg:py-32 px-6 bg-charcoal noise-overlay relative"
-    >
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header and Filter Tabs */}
-        <div className="reveal visible flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="gold-line" />
-              <span className="text-gold text-xs font-medium tracking-luxury uppercase">
-                Our Work
-              </span>
-            </div>
-            <h2
-              className="font-display font-light text-ivory leading-tight"
-              style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
-            >
-              Signature Portfolio
-              <br />
-              <span className="italic text-ivory/50">Frames of Forever</span>
-            </h2>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`tab-btn px-4 py-2 text-xs font-medium tracking-wide uppercase rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "bg-gold text-charcoal font-semibold"
-                      : "text-ivory/50 hover:text-ivory/80 border border-ivory/10 hover:border-ivory/20"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+    <section className="py-20 lg:py-28 bg-background overflow-hidden" id="portfolio">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-12 reveal active">
+          <span className="inline-block px-4 py-1.5 bg-accent rounded-full text-xs font-bold text-accent-foreground tracking-widest uppercase mb-4">
+            Our Portfolio
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground mb-4">
+            Moments That{" "}
+            <span className="gradient-text">Last Forever</span>
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto text-base">
+            Every frame tells a story. Browse our collection of newborn, kids, maternity and family photography sessions.
+          </p>
         </div>
 
-        {/* Portfolio Layout */}
-        {activeCategory === "All" ? (
-          /* Exact 3-Column Structured Layout for 'All' tab matching reference screenshot */
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>{column1.map((item, i) => renderCard(item, i))}</div>
-            <div>{column2.map((item, i) => renderCard(item, i + 3))}</div>
-            <div>{column3.map((item, i) => renderCard(item, i + 6))}</div>
-          </div>
-        ) : (
-          /* Dynamic Grid for Filtered Categories */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredItems.map((item, index) => renderCard(item, index))}
-          </div>
-        )}
-
-        {/* View Full Portfolio on Instagram CTA Button */}
-        <div className="text-center mt-12">
-          <a
-            href="https://www.instagram.com/kumarphotozone"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 text-sm font-medium tracking-wide uppercase rounded-sm text-ivory transition-all duration-300 hover:bg-ivory/5"
-            style={{ border: "1px solid rgba(201,169,110,0.3)" }}
-          >
-            View Full Portfolio on Instagram
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="w-4 h-4"
+        {/* Filter Buttons */}
+        <div className="flex flex-wrap justify-center gap-3 mb-10 reveal active delay-100">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`filter-btn px-5 py-2 rounded-full text-sm font-semibold border transition-all ${
+                activeCategory === cat
+                  ? "active bg-primary text-primary-foreground border-primary"
+                  : "bg-white text-muted-foreground border-border hover:border-primary hover:text-foreground"
+              }`}
             >
-              <path d="M5 12h14M12 5l7 7-7 7" />
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Bento Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {filteredItems.map((item) => (
+            <div
+              key={item.id}
+              aria-label={`View photo: ${item.title}`}
+              className={`${
+                activeCategory === "All" ? item.spanClass : "col-span-1"
+              } gallery-item rounded-2xl overflow-hidden cursor-pointer reveal-scale active`}
+              role="button"
+              style={{ transitionDelay: item.delay }}
+              tabIndex={0}
+              onClick={() => setLightboxItem(item)}
+            >
+              <div
+                className={`relative w-full ${
+                  activeCategory === "All" ? item.aspectClass : "aspect-square"
+                }`}
+              >
+                <div className="relative w-full h-full">
+                  <Image
+                    src={item.src}
+                    alt={item.title}
+                    fill
+                    className="object-cover bg-gray-200"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                  <span className="text-white text-xs font-semibold bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
+                    {item.category}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="text-center mt-12 reveal active delay-200">
+          <a
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-bold text-sm hover:scale-105 hover:shadow-lg hover:shadow-pink-200 transition-all duration-300"
+            href="#contact"
+          >
+            Book Your Session
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M17 8l4 4m0 0l-4 4m4-4H3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
             </svg>
           </a>
         </div>
       </div>
 
       {/* Lightbox Modal */}
-      {activeLightboxIndex !== null && filteredItems[activeLightboxIndex] && (
+      {lightboxItem && (
         <div
-          className="lightbox open fixed inset-0 z-50 flex items-center justify-center bg-charcoal/95 backdrop-blur-md p-4"
-          onClick={closeLightbox}
+          aria-label="Photo lightbox"
+          aria-modal="true"
+          className="lightbox-overlay open"
+          role="dialog"
+          onClick={() => setLightboxItem(null)}
         >
-          {/* Close button */}
-          <button
-            onClick={closeLightbox}
-            aria-label="Close Lightbox"
-            className="absolute top-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center text-ivory/70 hover:text-gold transition-colors cursor-pointer"
-            style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(201,169,110,0.2)",
-            }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="w-5 h-5"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-
-          {/* Prev button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              prevImage();
-            }}
-            aria-label="Previous Image"
-            className="absolute left-4 md:left-8 z-50 w-12 h-12 rounded-full flex items-center justify-center text-ivory/70 hover:text-gold transition-colors cursor-pointer"
-            style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(201,169,110,0.2)",
-            }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="w-6 h-6"
-            >
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </button>
-
-          {/* Next button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              nextImage();
-            }}
-            aria-label="Next Image"
-            className="absolute right-4 md:right-8 z-50 w-12 h-12 rounded-full flex items-center justify-center text-ivory/70 hover:text-gold transition-colors cursor-pointer"
-            style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(201,169,110,0.2)",
-            }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="w-6 h-6"
-            >
-              <path d="M9 18l6-6-6-6" />
-            </svg>
-          </button>
-
-          {/* Image & Caption Container */}
           <div
-            className="relative max-w-5xl max-h-[85vh] w-full flex flex-col items-center"
+            className="relative max-w-4xl max-h-[90vh] mx-4 p-2 bg-white rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative w-full h-[70vh] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative w-full h-[60vh] sm:h-[75vh]">
               <Image
-                src={filteredItems[activeLightboxIndex].src}
-                alt={filteredItems[activeLightboxIndex].alt}
+                src={lightboxItem.src}
+                alt={lightboxItem.title}
                 fill
                 className="object-contain"
               />
             </div>
-            <div className="mt-4 text-center">
-              <div className="text-gold text-xs font-medium tracking-luxury uppercase mb-1">
-                {filteredItems[activeLightboxIndex].category}
+            <div className="p-4 flex items-center justify-between border-t border-border bg-white">
+              <div>
+                <span className="text-xs font-bold text-secondary bg-secondary/10 px-2.5 py-1 rounded-full mr-2">
+                  {lightboxItem.category}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  Little Tots Photography Gandhinagar
+                </span>
               </div>
-              <div className="text-ivory font-display text-xl">
-                {filteredItems[activeLightboxIndex].title}
-              </div>
+              <button
+                onClick={() => setLightboxItem(null)}
+                className="px-4 py-1.5 rounded-full bg-accent text-foreground text-xs font-bold hover:bg-primary hover:text-primary-foreground transition-all"
+              >
+                Close ✕
+              </button>
             </div>
           </div>
         </div>

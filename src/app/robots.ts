@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://kumarphotoframing-q00b553.public.builtwithrocket.new/sitemap.xml",
+    sitemap: "https://littletots-lq4ww23.public.builtwithrocket.new/sitemap.xml",
   };
 }

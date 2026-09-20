@@ -1,232 +1,202 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
+const slides = [
+  {
+    src: "/assets/images/littletots/littletots_img_0_167650992604.jpg",
+    alt: "Joyful young girl in soft natural light, bright airy nursery setting, warm gentle tones, pastel background",
+  },
+  {
+    src: "/assets/images/littletots/littletots_gen_1_1a6c71259-17.png",
+    alt: "Newborn baby sleeping peacefully wrapped in soft pink fabric, warm studio lighting",
+  },
+  {
+    src: "/assets/images/littletots/littletots_img_2_165453765320.jpg",
+    alt: "Happy family portrait outdoors, soft golden hour light, parents holding child",
+  },
+];
+
 export default function Hero() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-end overflow-hidden"
       aria-label="Hero section"
+      className="relative min-h-screen flex overflow-hidden"
+      id="home"
     >
-      {/* Background Image */}
+      {/* Background Slides */}
       <div className="absolute inset-0 z-0">
-        <div className="relative w-full h-full">
-          <Image
-            src="/assets/images/kpz/kpz_hero.jpg"
-            alt="Bride and groom in golden hour light, elegant outdoor ceremony, warm bokeh background, cinematic depth"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center bg-gray-200"
-          />
-        </div>
-      </div>
-
-      {/* Dual Gradient Overlays */}
-      <div
-        className="absolute inset-0 z-10"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(26,22,20,0.55) 0%, rgba(26,22,20,0.25) 40%, rgba(26,22,20,0.75) 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-0 z-10"
-        style={{
-          background:
-            "linear-gradient(to right, rgba(26,22,20,0.6) 0%, transparent 60%, rgba(26,22,20,0.3) 100%)",
-        }}
-      />
-
-      {/* Rotating Circular Badge (Top Right) */}
-      <div className="absolute top-28 right-8 md:right-16 z-30 hidden md:block">
-        <div className="relative w-24 h-24 flex items-center justify-center float-anim">
-          <svg className="rotate-badge w-full h-full" viewBox="0 0 100 100">
-            <path
-              id="heroBadgePath"
-              d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-              fill="transparent"
-            />
-            <text
-              fontSize="9"
-              fontFamily="var(--font-dm-sans), sans-serif"
-              fontWeight="500"
-              letterSpacing="2.5px"
-              fill="#C9A96E"
-            >
-              <textPath href="#heroBadgePath" startOffset="0%">
-                GANDHINAGAR • GUJARAT • INDIA •
-              </textPath>
-            </text>
-          </svg>
+        {slides.map((slide, index) => (
           <div
-            className="absolute w-8 h-8 rounded-full flex items-center justify-center"
-            style={{
-              background: "rgba(201,169,110,0.15)",
-              border: "1px solid rgba(201,169,110,0.4)",
-            }}
+            key={index}
+            className={`hero-slide ${index === currentSlide ? "active" : ""}`}
           >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#C9A96E"
-              strokeWidth="1.5"
-            >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-            </svg>
+            <div className="relative w-full h-full">
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority={index === 0}
+                className="object-cover bg-gray-200"
+                sizes="100vw"
+              />
+            </div>
           </div>
-        </div>
+        ))}
+        <div className="absolute inset-0 hero-gradient-overlay z-10" />
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#FEF9F5]/80 to-transparent z-10" />
       </div>
+
+      {/* Floating Animated Blobs */}
+      <div className="absolute top-16 right-8 w-40 h-40 rounded-full bg-primary/20 blur-3xl blob-1 z-10 pointer-events-none" />
+      <div className="absolute bottom-32 left-8 w-56 h-56 rounded-full bg-secondary/20 blur-3xl blob-2 z-10 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/3 w-32 h-32 rounded-full bg-pink-200/25 blur-2xl blob-3 z-10 pointer-events-none" />
 
       {/* Main Content Area */}
-      <div className="relative z-20 max-w-7xl mx-auto w-full px-6 pb-20 pt-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          {/* Left Column */}
-          <div className="lg:col-span-8">
-            <div
-              className="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6"
-              style={{
-                background: "rgba(201,169,110,0.12)",
-                border: "1px solid rgba(201,169,110,0.3)",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse-gold" />
-              <span className="text-gold text-xs font-medium tracking-luxury uppercase">
-                Trusted Wedding Photography in Gandhinagar
-              </span>
-            </div>
-
-            <h1
-              className="hero-title font-display font-light text-ivory leading-none mb-6"
-              style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)" }}
-            >
-              Capturing Love Stories
-              <br />
-              <span className="italic text-gold/90">with Timeless</span>
-              <br />
-              Elegance
-            </h1>
-
-            <p
-              className="hero-sub text-ivory/70 font-light leading-relaxed max-w-xl mb-10 text-lg"
-              style={{
-                borderLeft: "2px solid rgba(201,169,110,0.4)",
-                paddingLeft: "1.5rem",
-              }}
-            >
-              Wedding photography, pre-wedding shoots, cinematic films, and
-              cherished memories — crafted with emotion and artistry in
-              Gandhinagar, Gujarat.
-            </p>
-
-            <div className="hero-cta flex flex-col sm:flex-row items-start gap-4">
-              <a
-                href="#booking"
-                className="inline-flex items-center gap-2.5 px-8 py-4 text-sm font-semibold tracking-wide uppercase rounded-sm transition-all duration-300 hover:shadow-gold-md hover:-translate-y-0.5"
-                style={{
-                  background:
-                    "linear-gradient(135deg, #A07840 0%, #C9A96E 50%, #E8C87A 100%)",
-                  color: "#1A1614",
-                }}
-              >
-                Book Your Date
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a
-                href="#portfolio"
-                className="inline-flex items-center gap-2.5 px-8 py-4 text-sm font-medium tracking-wide uppercase rounded-sm text-ivory transition-all duration-300 hover:bg-ivory/10"
-                style={{ border: "1px solid rgba(250,247,240,0.3)" }}
-              >
-                Explore Portfolio
-              </a>
-            </div>
+      <div className="relative z-20 w-full flex flex-col lg:flex-row items-center min-h-screen pt-20 lg:pt-0">
+        <div className="flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-16 lg:py-0">
+          <div className="inline-flex items-center gap-2 self-start mb-6 px-4 py-2 bg-white/70 backdrop-blur-md rounded-full border border-pink-200 animate-fade-in-up">
+            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+            <span className="text-xs font-semibold text-foreground tracking-wide">
+              Gandhinagar&apos;s Most Loved Studio
+            </span>
           </div>
 
-          {/* Right Column Stats Cards */}
-          <div className="lg:col-span-4 hero-stats flex flex-col gap-4 lg:items-end">
-            <div
-              className="p-5 rounded-xl w-full max-w-xs hover:bg-white/10 transition-colors duration-300 cursor-default"
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                backdropFilter: "blur(16px)",
-                border: "1px solid rgba(201,169,110,0.2)",
-              }}
-            >
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-ivory/50 text-xs uppercase tracking-luxury">
-                  Weddings
-                </span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#C9A96E"
-                  strokeWidth="1.5"
-                >
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </div>
-              <div className="counter-num text-3xl font-light text-ivory">
-                500+
-              </div>
-              <div className="text-ivory/40 text-xs mt-0.5">
-                Weddings captured
-              </div>
-            </div>
+          <h1
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-5 drop-shadow-lg animate-fade-in-up"
+            style={{ animationDelay: "0.1s" }}
+          >
+            Best Baby Photography
+            <br />
+            <span className="text-primary drop-shadow-md">
+              Studio in Gandhinagar
+            </span>
+          </h1>
 
-            <div
-              className="p-5 rounded-xl w-full max-w-xs hover:bg-white/10 transition-colors duration-300 cursor-default"
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                backdropFilter: "blur(16px)",
-                border: "1px solid rgba(201,169,110,0.2)",
-              }}
+          <p
+            className="text-base sm:text-lg text-white/90 font-medium max-w-xl mb-8 leading-relaxed drop-shadow animate-fade-in-up"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Newborn, Kids, Maternity &amp; Family Photoshoots with Love —
+            <br className="hidden sm:block" />
+            Every smile, every milestone, beautifully preserved.
+          </p>
+
+          <div
+            className="flex flex-wrap gap-4 animate-fade-in-up"
+            style={{ animationDelay: "0.3s" }}
+          >
+            <a
+              className="flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3.5 rounded-full font-bold text-sm hover:scale-105 hover:shadow-xl hover:shadow-pink-300/50 transition-all duration-300"
+              href="#contact"
             >
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-ivory/50 text-xs uppercase tracking-luxury">
-                  Experience
-                </span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#C9A96E"
-                  strokeWidth="1.5"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </div>
-              <div className="counter-num text-3xl font-light text-ivory">
-                8+
-              </div>
-              <div className="text-ivory/40 text-xs mt-0.5">
-                Years of storytelling
-              </div>
-            </div>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                />
+              </svg>
+              Book Now
+            </a>
+            <a
+              className="flex items-center gap-2 bg-white/85 backdrop-blur-sm text-foreground px-7 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:scale-105 hover:shadow-lg transition-all duration-300 border border-white/40"
+              href="tel:8758920027"
+            >
+              <svg className="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                />
+              </svg>
+              Call Now
+            </a>
+          </div>
+
+          <div
+            className="flex flex-wrap gap-3 mt-8 animate-fade-in-up"
+            style={{ animationDelay: "0.4s" }}
+          >
+            <span className="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/30">
+              ✓ Safe for Newborns
+            </span>
+            <span className="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/30">
+              ✓ Premium Props
+            </span>
+            <span className="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/30">
+              ✓ 4.9★ Rated
+            </span>
+          </div>
+        </div>
+
+        {/* Right Glassmorphism Stat Cards */}
+        <div className="lg:w-72 xl:w-80 flex-shrink-0 flex lg:flex-col justify-center gap-4 px-6 lg:px-6 pb-16 lg:pb-0 lg:py-24 lg:border-l border-white/20">
+          <div
+            className="flex-1 lg:flex-none bg-white/25 backdrop-blur-md border border-white/30 rounded-2xl p-5 lg:p-6 flex flex-col gap-1 reveal active"
+            style={{ transitionDelay: "0ms" }}
+          >
+            <span className="text-2xl mb-1">📸</span>
+            <span className="text-2xl lg:text-3xl font-extrabold text-white drop-shadow">
+              500+
+            </span>
+            <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
+              Sessions Done
+            </span>
+          </div>
+
+          <div
+            className="flex-1 lg:flex-none bg-white/25 backdrop-blur-md border border-white/30 rounded-2xl p-5 lg:p-6 flex flex-col gap-1 reveal active"
+            style={{ transitionDelay: "100ms" }}
+          >
+            <span className="text-2xl mb-1">⭐</span>
+            <span className="text-2xl lg:text-3xl font-extrabold text-white drop-shadow">
+              4.9★
+            </span>
+            <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
+              Google Rating
+            </span>
+          </div>
+
+          <div
+            className="flex-1 lg:flex-none bg-white/25 backdrop-blur-md border border-white/30 rounded-2xl p-5 lg:p-6 flex flex-col gap-1 reveal active"
+            style={{ transitionDelay: "200ms" }}
+          >
+            <span className="text-2xl mb-1">🎨</span>
+            <span className="text-2xl lg:text-3xl font-extrabold text-white drop-shadow">
+              8 Yrs
+            </span>
+            <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
+              Experience
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Scroll Down Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-60">
-        <span className="text-ivory text-xs tracking-luxury uppercase">
-          Scroll
-        </span>
-        <div className="w-px h-8 bg-gradient-to-b from-gold to-transparent" />
+      {/* Slide Indicators */}
+      <div className="absolute bottom-24 lg:bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentSlide(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              index === currentSlide ? "w-8 bg-white" : "w-2 bg-white/40"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

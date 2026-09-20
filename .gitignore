@@ -36,5 +36,6 @@ next-env.d.ts
 # scratch dumps
 /kpz_dump/
 /kpz_*
+/scratch/
 
 
