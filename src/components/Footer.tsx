@@ -1,169 +1,125 @@
 import Image from "next/image";
-import { navLinks } from "@/data/content";
 
 export default function Footer() {
   return (
-    <footer className="bg-primary border-t border-border pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Col 1: Brand */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
+    <footer className="bg-charcoal border-t border-gold/10 pt-16 pb-8 px-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-12 mb-12">
+          {/* Brand Col */}
+          <div className="max-w-xs">
+            <div className="flex items-center gap-3 mb-4">
               <div className="flex items-center">
                 <Image
                   src="/assets/images/app_logo.png"
-                  alt="Logo"
-                  width={32}
-                  height={32}
-                  className="flex-shrink-0 bg-gray-200 rounded-sm"
+                  alt="Kumar Photo Zone Logo"
+                  width={40}
+                  height={40}
+                  className="flex-shrink-0 bg-transparent"
                 />
               </div>
-              <span className="font-extrabold text-base tracking-tight text-foreground">
-                Kumar <span className="text-accent">Photo</span> Framing
-              </span>
+              <div className="flex flex-col">
+                <span className="font-display text-base font-medium text-ivory tracking-luxury uppercase leading-none">
+                  Kumar
+                </span>
+                <span className="font-display text-xs font-light text-ivory/50 tracking-luxury uppercase leading-none mt-1">
+                  Photo Zone
+                </span>
+              </div>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Premium photo framing and printing services in Gandhinagar.
-              Trusted by thousands of happy customers.
+            <p className="text-ivory/40 text-sm font-light leading-relaxed">
+              Capturing timeless wedding stories with candid emotion, cinematic style, and elegant visual storytelling.
+            </p>
+            <p className="text-ivory/30 text-xs mt-3 font-light">
+              Gandhinagar, Gujarat, India
             </p>
           </div>
 
-          {/* Col 2: Quick Links */}
-          <div>
-            <h3 className="text-xs font-black uppercase tracking-widest text-accent mb-5">
-              Quick Links
-            </h3>
-            <ul className="space-y-3">
-              {navLinks.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="text-sm font-medium text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Services */}
-          <div>
-            <h3 className="text-xs font-black uppercase tracking-widest text-accent mb-5">
-              Services
-            </h3>
-            <ul className="space-y-3">
-              <li>
-                <span className="text-sm font-medium text-muted-foreground">
-                  Canvas Photo Framing
-                </span>
-              </li>
-              <li>
-                <span className="text-sm font-medium text-muted-foreground">
-                  Cold Lamination
-                </span>
-              </li>
-              <li>
-                <span className="text-sm font-medium text-muted-foreground">
-                  LED Light Framing
-                </span>
-              </li>
-              <li>
-                <span className="text-sm font-medium text-muted-foreground">
-                  Acrylic Framing
-                </span>
-              </li>
-              <li>
-                <span className="text-sm font-medium text-muted-foreground">
-                  Custom Printing
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Contact */}
-          <div>
-            <h3 className="text-xs font-black uppercase tracking-widest text-accent mb-5">
-              Contact
-            </h3>
-            <ul className="space-y-4">
-              <li>
+          {/* Links Col */}
+          <div className="flex flex-wrap gap-x-12 gap-y-6">
+            <div>
+              <p className="text-gold/60 text-xs uppercase tracking-luxury mb-4 font-medium">
+                Navigate
+              </p>
+              <div className="flex flex-col gap-3">
                 <a
-                  href="tel:8733081415"
-                  className="flex items-start gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors"
+                  href="#about"
+                  className="text-ivory/50 text-sm font-light hover:text-gold transition-colors duration-300"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    width={15}
-                    height={15}
-                    className="mt-0.5 text-accent shrink-0"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  87330 81415
+                  About
                 </a>
-              </li>
-              <li>
                 <a
-                  href="tel:9978508955"
-                  className="flex items-start gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors"
+                  href="#services"
+                  className="text-ivory/50 text-sm font-light hover:text-gold transition-colors duration-300"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    width={15}
-                    height={15}
-                    className="mt-0.5 text-accent shrink-0"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  99785 08955
+                  Services
                 </a>
-              </li>
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  width={15}
-                  height={15}
-                  className="mt-0.5 text-accent shrink-0"
+                <a
+                  href="#portfolio"
+                  className="text-ivory/50 text-sm font-light hover:text-gold transition-colors duration-300"
                 >
-                  <path
-                    fillRule="evenodd"
-                    d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>
-                  C-101,102 Radhe Arcade, Near SBI Bank, Kudasan, Gandhinagar
-                </span>
-              </li>
-            </ul>
+                  Portfolio
+                </a>
+                <a
+                  href="#booking"
+                  className="text-ivory/50 text-sm font-light hover:text-gold transition-colors duration-300"
+                >
+                  Contact
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-gold/60 text-xs uppercase tracking-luxury mb-4 font-medium">
+                Connect
+              </p>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="https://www.instagram.com/kumarphotozone"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ivory/50 text-sm font-light hover:text-gold transition-colors duration-300"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/kumarphotozone"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ivory/50 text-sm font-light hover:text-gold transition-colors duration-300"
+                >
+                  Facebook
+                </a>
+                <a
+                  href="https://kumarphotozone.blogspot.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ivory/50 text-sm font-light hover:text-gold transition-colors duration-300"
+                >
+                  Blog
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="gold-divider mb-6" />
+        <div className="section-divider mb-6" />
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© 2026 Kumar Photo Framing. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <a href="#hero" className="hover:text-accent transition-colors font-medium">
-              Privacy Policy
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-ivory/30 text-xs font-light">
+            © 2026 Kumar Photo Zone. All rights reserved.
+          </p>
+          <div className="flex gap-6">
+            <a
+              href="#"
+              className="text-ivory/30 text-xs font-light hover:text-ivory/60 transition-colors"
+            >
+              Privacy
             </a>
-            <a href="#hero" className="hover:text-accent transition-colors font-medium">
-              Terms of Service
+            <a
+              href="#"
+              className="text-ivory/30 text-xs font-light hover:text-ivory/60 transition-colors"
+            >
+              Terms
             </a>
           </div>
         </div>

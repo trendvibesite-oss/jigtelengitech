@@ -1,41 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta-sans",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-fraunces",
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0d0b08",
+  themeColor: "#1A1614",
 };
 
 export const metadata: Metadata = {
-  title: "Kumar Photo Framing — Photo Framing & Printing Gandhinagar",
+  title: "Kumar Photo Zone — Wedding Photography in Gandhinagar",
   description:
-    "Kumar Photo Framing offers canvas prints, LED frames, acrylic & cold lamination photo framing in Gandhinagar. Call 8733081415 for premium quality at affordable prices.",
+    "Kumar Photo Zone captures timeless wedding stories in Gandhinagar, Gujarat — photography, cinematography, pre-wedding shoots, albums, and frames.",
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Kumar Photo Framing — Photo Framing & Printing Gandhinagar",
+    title: "Kumar Photo Zone — Wedding Photography in Gandhinagar",
     description:
-      "Canvas prints, LED light frames, acrylic framing & cold lamination in Gandhinagar.",
-    url: "https://kumarphotoframing-q00b553.public.builtwithrocket.new",
-    siteName: "Kumar Photo Framing",
+      "Capturing love stories with timeless elegance in Gandhinagar, Gujarat.",
+    url: "https://kumarphotozone-c1jww35.public.builtwithrocket.new/homepage",
+    siteName: "Kumar Photo Zone",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kumar Photo Framing — Photo Framing & Printing Gandhinagar",
+    title: "Kumar Photo Zone — Wedding Photography in Gandhinagar",
     description:
-      "Canvas prints, LED light frames, acrylic framing & cold lamination in Gandhinagar.",
+      "Capturing love stories with timeless elegance in Gandhinagar, Gujarat.",
   },
 };
 
@@ -46,14 +54,13 @@ export default function RootLayout({
 }>) {
   const jsonLdLocalBusiness = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Kumar Photo Framing",
+    "@type": "PhotographyBusiness",
+    name: "Kumar Photo Zone",
     description:
-      "All type photo framing and printing work in Gandhinagar. Canvas photo framing, cold lamination, LED light frames, acrylic framing, and custom printing.",
-    telephone: "+918733081415",
+      "Wedding photography, pre-wedding shoots, cinematic films, and visual storytelling in Gandhinagar, Gujarat.",
+    telephone: "+919876500000",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "C-101, 102 Radhe Arcade, Near SBI Bank, Kudasan",
       addressLocality: "Gandhinagar",
       addressRegion: "Gujarat",
       addressCountry: "IN",
@@ -63,40 +70,20 @@ export default function RootLayout({
       latitude: "23.2156",
       longitude: "72.6369",
     },
-    openingHours: "Mo-Sa 09:00-20:00",
-    priceRange: "₹₹",
+    priceRange: "₹₹₹",
     image: "/assets/images/app_logo.png",
-    url: "https://kumarphotoframing-q00b553.public.builtwithrocket.new",
-    sameAs: [],
-    hasMap: "https://maps.google.com/?q=Radhe+Arcade+Kudasan+Gandhinagar",
-  };
-
-  const jsonLdWebPage = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Kumar Photo Framing — Photo Framing & Printing Gandhinagar",
-    description:
-      "Kumar Photo Framing offers canvas prints, LED frames, acrylic & cold lamination photo framing in Gandhinagar.",
-    url: "https://kumarphotoframing-q00b553.public.builtwithrocket.new",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "Kumar Photo Framing",
-    },
+    url: "https://kumarphotozone-c1jww35.public.builtwithrocket.new/homepage",
   };
 
   return (
-    <html lang="en" className={plusJakartaSans.variable}>
+    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLocalBusiness) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebPage) }}
-        />
       </head>
-      <body className="antialiased bg-background text-foreground selection:bg-accent selection:text-white">
+      <body className="antialiased bg-ivory text-charcoal selection:bg-gold selection:text-charcoal">
         {children}
       </body>
     </html>

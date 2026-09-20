@@ -1,18 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import ScrollProgress from "@/components/ScrollProgress";
-import Header from "@/components/Header";
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Gallery from "@/components/Gallery";
-import WhyUs from "@/components/WhyUs";
 import About from "@/components/About";
-import CtaBanner from "@/components/CtaBanner";
-import Contact from "@/components/Contact";
+import Services from "@/components/Services";
+import Portfolio from "@/components/Portfolio";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import Testimonials from "@/components/Testimonials";
+import SocialGrid from "@/components/SocialGrid";
+import Booking from "@/components/Booking";
 import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import MobileStickyBar from "@/components/MobileStickyBar";
 
 export default function Home() {
   useEffect(() => {
@@ -20,14 +18,23 @@ export default function Home() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            entry.target
-              .querySelectorAll(".reveal, .reveal-left, .reveal-right")
-              .forEach((el) => el.classList.add("active"));
+            entry.target.classList.add("visible");
+            // Also reveal nested reveal items if the parent container intersected
+            const nested = entry.target.querySelectorAll(
+              ".reveal, .reveal-left, .reveal-right"
+            );
+            nested.forEach((el, index) => {
+              setTimeout(() => {
+                el.classList.add("visible");
+              }, index * 80);
+            });
           }
         });
       },
-      { threshold: 0.05 }
+      {
+        threshold: 0.02,
+        rootMargin: "50px 0px 50px 0px",
+      }
     );
 
     const elements = document.querySelectorAll(
@@ -40,20 +47,18 @@ export default function Home() {
 
   return (
     <>
-      <ScrollProgress />
-      <Header />
+      <Navbar />
       <main>
         <Hero />
-        <Services />
-        <Gallery />
-        <WhyUs />
         <About />
-        <CtaBanner />
-        <Contact />
+        <Services />
+        <Portfolio />
+        <WhyChooseUs />
+        <Testimonials />
+        <SocialGrid />
+        <Booking />
       </main>
       <Footer />
-      <WhatsAppFloat />
-      <MobileStickyBar />
     </>
   );
 }
