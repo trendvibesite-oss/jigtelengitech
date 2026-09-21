@@ -37,5 +37,7 @@ next-env.d.ts
 /kpz_dump/
 /kpz_*
 /scratch/
+/jigtelen_dump/
+/littletots_dump/
 
 

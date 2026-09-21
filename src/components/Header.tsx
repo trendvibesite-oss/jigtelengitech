@@ -1,6 +1,7 @@
-"useclient";
+"use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -8,7 +9,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 40);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -18,11 +19,16 @@ export default function Header() {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const headerOffset = 80;
+      const headerOffset = 90;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
       window.scrollTo({
         top: offsetPosition,
+        behavior: "smooth",
+      });
+    } else if (id === "home") {
+      window.scrollTo({
+        top: 0,
         behavior: "smooth",
       });
     }
@@ -30,202 +36,232 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "bg-white/90 shadow-sm backdrop-blur-md" : "bg-white/60 backdrop-blur-md"
+      className={`fixed left-0 right-0 z-50 transition-all duration-500 bg-primary/80 backdrop-blur-md ${
+        scrolled ? "top-0 shadow-xl border-b border-secondary/40" : "md:top-10 top-0"
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-        <button
-          onClick={() => scrollToSection("home")}
-          aria-label="Little Tots Photography home"
-          className="flex items-center gap-2 focus:outline-none"
+      <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between h-16 md:h-20">
+        <a
+          className="flex items-center gap-3 shrink-0"
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("home");
+          }}
         >
-          <svg
-            aria-label="Little Tots Photography Logo"
-            className=""
-            height="52"
-            role="img"
-            viewBox="0 0 320 110"
-            width="140"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient id="pinkGrad" x1="0%" x2="100%" y1="0%" y2="0%">
-                <stop offset="0%" stopColor="#F9A8C9" />
-                <stop offset="100%" stopColor="#F472B6" />
-              </linearGradient>
-              <linearGradient id="tealGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-                <stop offset="0%" stopColor="#4ABFB4" />
-                <stop offset="100%" stopColor="#2DD4BF" />
-              </linearGradient>
-            </defs>
-            <text
-              fill="url(#pinkGrad)"
-              fontFamily="'Dancing Script', 'Pacifico', 'Brush Script MT', cursive"
-              fontSize="46"
-              fontWeight="700"
-              letterSpacing="1"
-              x="8"
-              y="52"
-            >
-              Little
-            </text>
-            <text
-              fill="url(#tealGrad)"
-              fontFamily="'Nunito', 'Poppins', 'Quicksand', 'Arial Rounded MT Bold', sans-serif"
-              fontSize="42"
-              fontWeight="800"
-              letterSpacing="1"
-              x="152"
-              y="52"
-            >
-              t
-            </text>
-            <circle cx="196" cy="36" fill="url(#tealGrad)" r="18" />
-            <circle cx="193" cy="29" fill="#FFFFFF" r="3.5" />
-            <path
-              d="M 189 35 C 189 33, 191 32, 193 33 C 195 34, 197 33, 199 34 C 201 35, 201 38, 199 39 C 197 40, 195 39, 193 40 C 191 41, 189 40, 189 38 Z"
-              fill="#FFFFFF"
+          <div className="flex items-center">
+            <Image
+              alt="Logo"
+              className="flex-shrink-0 bg-transparent object-contain"
+              height={40}
+              width={40}
+              src="/assets/images/jigtelen/jigtelen_app_logo_png_0.png"
             />
-            <path
-              d="M 189 38 C 187 40, 186 43, 188 44"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeLinecap="round"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M 199 39 C 201 41, 202 43, 200 44"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeLinecap="round"
-              strokeWidth="1.8"
-            />
-            <text
-              fill="url(#tealGrad)"
-              fontFamily="'Nunito', 'Poppins', 'Quicksand', 'Arial Rounded MT Bold', sans-serif"
-              fontSize="42"
-              fontWeight="800"
-              letterSpacing="1"
-              x="210"
-              y="52"
-            >
-              ts
-            </text>
-            <text
-              fill="#9CA3AF"
-              fontFamily="'Cormorant Garamond', 'Playfair Display', Georgia, serif"
-              fontSize="11"
-              fontWeight="400"
-              letterSpacing="5"
-              textAnchor="middle"
-              x="160"
-              y="80"
-            >
-              PHOTOGRAPHY
-            </text>
-          </svg>
-        </button>
+          </div>
+          <div className="flex flex-col">
+            <span className="font-bold text-base md:text-lg text-foreground leading-tight tracking-tight">
+              Jigtel Engi Tech
+            </span>
+            <span className="text-accent text-xs font-medium tracking-widest uppercase hidden sm:block">
+              Heavy Engineering
+            </span>
+          </div>
+        </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          <button
-            onClick={() => scrollToSection("home")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
+        <nav className="hidden lg:flex items-center gap-1">
+          <a
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-all duration-200"
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("home");
+            }}
           >
             Home
-          </button>
-          <button
-            onClick={() => scrollToSection("portfolio")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
+          </a>
+          <a
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-all duration-200"
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("about");
+            }}
           >
-            Portfolio
-          </button>
-          <button
-            onClick={() => scrollToSection("services")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
+            About Us
+          </a>
+          <a
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-all duration-200"
+            href="#services"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("services");
+            }}
           >
             Services
-          </button>
-          <button
-            onClick={() => scrollToSection("reviews")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
+          </a>
+          <a
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-all duration-200"
+            href="#industries"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("industries");
+            }}
           >
-            Reviews
-          </button>
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
+            Industries
+          </a>
+          <a
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-all duration-200"
+            href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("projects");
+            }}
           >
-            Contact
-          </button>
+            Projects
+          </a>
+          <a
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/30 rounded-lg transition-all duration-200"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("contact");
+            }}
+          >
+            Contact Us
+          </a>
+        </nav>
+
+        <div className="hidden md:flex items-center gap-2">
+          <a
+            className="whatsapp-btn flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm font-semibold transition-all duration-300"
+            href="https://wa.me/919724584452?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote%20from%20Jigtel%20Engi%20Tech."
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            WhatsApp
+          </a>
+          <a
+            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-accent text-accent text-sm font-semibold hover:bg-accent hover:text-white transition-all duration-300"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("contact");
+            }}
+          >
+            Request Quote
+          </a>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="hidden sm:flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full text-sm font-bold hover:shadow-lg hover:shadow-pink-200 hover:scale-105 transition-all duration-300"
-          >
-            Book Photoshoot
-          </button>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded={mobileMenuOpen}
-            aria-label="Toggle menu"
-            className="md:hidden p-2 rounded-full bg-accent text-foreground focus:outline-none"
-          >
-            {mobileMenuOpen ? (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-              </svg>
-            ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-              </svg>
-            )}
-          </button>
-        </div>
-      </nav>
+        <button
+          aria-label="Open menu"
+          className="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-secondary/30 transition-colors"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          <span
+            className={`block w-5 h-0.5 bg-foreground transition-all duration-300 ${
+              mobileMenuOpen ? "rotate-45 translate-y-2" : ""
+            }`}
+          />
+          <span
+            className={`block w-5 h-0.5 bg-foreground transition-all duration-300 ${
+              mobileMenuOpen ? "opacity-0" : ""
+            }`}
+          />
+          <span
+            className={`block w-5 h-0.5 bg-foreground transition-all duration-300 ${
+              mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+            }`}
+          />
+        </button>
+      </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-border px-6 py-5 shadow-lg animate-fade-in-up">
-          <div className="flex flex-col gap-4">
-            <button
-              onClick={() => scrollToSection("home")}
-              className="text-left text-base font-semibold text-foreground hover:text-primary transition-colors py-1"
+        <div className="lg:hidden bg-primary/95 backdrop-blur-xl border-b border-secondary/40 px-6 py-6 animate-fade-in-up">
+          <div className="flex flex-col gap-3">
+            <a
+              className="px-3 py-2 text-base font-semibold text-foreground hover:text-accent transition-colors"
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("home");
+              }}
             >
               Home
-            </button>
-            <button
-              onClick={() => scrollToSection("portfolio")}
-              className="text-left text-base font-semibold text-foreground hover:text-primary transition-colors py-1"
+            </a>
+            <a
+              className="px-3 py-2 text-base font-semibold text-foreground hover:text-accent transition-colors"
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("about");
+              }}
             >
-              Portfolio
-            </button>
-            <button
-              onClick={() => scrollToSection("services")}
-              className="text-left text-base font-semibold text-foreground hover:text-primary transition-colors py-1"
+              About Us
+            </a>
+            <a
+              className="px-3 py-2 text-base font-semibold text-foreground hover:text-accent transition-colors"
+              href="#services"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("services");
+              }}
             >
               Services
-            </button>
-            <button
-              onClick={() => scrollToSection("reviews")}
-              className="text-left text-base font-semibold text-foreground hover:text-primary transition-colors py-1"
+            </a>
+            <a
+              className="px-3 py-2 text-base font-semibold text-foreground hover:text-accent transition-colors"
+              href="#industries"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("industries");
+              }}
             >
-              Reviews
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="text-left text-base font-semibold text-foreground hover:text-primary transition-colors py-1"
+              Industries
+            </a>
+            <a
+              className="px-3 py-2 text-base font-semibold text-foreground hover:text-accent transition-colors"
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("projects");
+              }}
             >
-              Contact
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="w-full mt-2 text-center bg-primary text-primary-foreground py-3 rounded-full font-bold text-sm shadow-md"
+              Projects
+            </a>
+            <a
+              className="px-3 py-2 text-base font-semibold text-foreground hover:text-accent transition-colors"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("contact");
+              }}
             >
-              Book Photoshoot
-            </button>
+              Contact Us
+            </a>
+            <div className="pt-4 flex flex-col gap-3 border-t border-secondary/30">
+              <a
+                className="whatsapp-btn flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-white text-sm font-semibold"
+                href="https://wa.me/919724584452?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote%20from%20Jigtel%20Engi%20Tech."
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                WhatsApp Us
+              </a>
+              <a
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-accent text-accent text-sm font-semibold"
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("contact");
+                }}
+              >
+                Request Quote
+              </a>
+            </div>
           </div>
         </div>
       )}

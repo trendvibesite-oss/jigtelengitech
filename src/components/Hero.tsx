@@ -1,202 +1,134 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 
-const slides = [
-  {
-    src: "/assets/images/littletots/littletots_img_0_167650992604.jpg",
-    alt: "Joyful young girl in soft natural light, bright airy nursery setting, warm gentle tones, pastel background",
-  },
-  {
-    src: "/assets/images/littletots/littletots_gen_1_1a6c71259-17.png",
-    alt: "Newborn baby sleeping peacefully wrapped in soft pink fabric, warm studio lighting",
-  },
-  {
-    src: "/assets/images/littletots/littletots_img_2_165453765320.jpg",
-    alt: "Happy family portrait outdoors, soft golden hour light, parents holding child",
-  },
-];
-
 export default function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+  const scrollToContact = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const element = document.getElementById("contact");
+    if (element) {
+      const headerOffset = 90;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <section
-      aria-label="Hero section"
-      className="relative min-h-screen flex overflow-hidden"
+      aria-label="Hero"
+      className="relative min-h-screen flex items-center overflow-hidden"
       id="home"
     >
-      {/* Background Slides */}
+      {/* Background with Scrim & Dark Wash */}
       <div className="absolute inset-0 z-0">
-        {slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`hero-slide ${index === currentSlide ? "active" : ""}`}
-          >
-            <div className="relative w-full h-full">
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                priority={index === 0}
-                className="object-cover bg-gray-200"
-                sizes="100vw"
-              />
-            </div>
-          </div>
-        ))}
-        <div className="absolute inset-0 hero-gradient-overlay z-10" />
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#FEF9F5]/80 to-transparent z-10" />
+        <div className="relative w-full h-full">
+          <Image
+            alt="Heavy industrial fabrication workshop with steel structures and welding operations in dimly lit factory, dark moody atmosphere, deep shadows, industrial steel walls"
+            className="object-cover bg-gray-900"
+            fill
+            priority
+            src="/assets/images/jigtelen/jigtelen_rocket_gen_img_115d84d49-_1.png"
+            sizes="100vw"
+          />
+        </div>
+        <div className="absolute inset-0 hero-scrim" />
+        <div className="absolute inset-0 bg-primary/40" />
       </div>
 
       {/* Floating Animated Blobs */}
-      <div className="absolute top-16 right-8 w-40 h-40 rounded-full bg-primary/20 blur-3xl blob-1 z-10 pointer-events-none" />
-      <div className="absolute bottom-32 left-8 w-56 h-56 rounded-full bg-secondary/20 blur-3xl blob-2 z-10 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/3 w-32 h-32 rounded-full bg-pink-200/25 blur-2xl blob-3 z-10 pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-64 h-64 blob-primary animate-blob-float opacity-30 pointer-events-none z-0" />
+      <div className="absolute bottom-1/4 right-1/3 w-48 h-48 blob-secondary animate-blob-float-delayed opacity-20 pointer-events-none z-0" />
+      <div className="absolute inset-0 noise-overlay opacity-40 pointer-events-none z-0" />
 
-      {/* Main Content Area */}
-      <div className="relative z-20 w-full flex flex-col lg:flex-row items-center min-h-screen pt-20 lg:pt-0">
-        <div className="flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-16 lg:py-0">
-          <div className="inline-flex items-center gap-2 self-start mb-6 px-4 py-2 bg-white/70 backdrop-blur-md rounded-full border border-pink-200 animate-fade-in-up">
-            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-            <span className="text-xs font-semibold text-foreground tracking-wide">
-              Gandhinagar&apos;s Most Loved Studio
+      {/* Main Hero Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-full mb-8">
+            <span className="w-2 h-2 rounded-full bg-accent animate-accent-pulse" />
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+              Ahmedabad, Gujarat · Est. 2014
             </span>
           </div>
 
-          <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-5 drop-shadow-lg animate-fade-in-up"
-            style={{ animationDelay: "0.1s" }}
-          >
-            Best Baby Photography
-            <br />
-            <span className="text-primary drop-shadow-md">
-              Studio in Gandhinagar
-            </span>
+          <h1 className="text-hero-xl font-extrabold text-foreground mb-6">
+            Precision Engineering.{" "}
+            <span
+              className="text-transparent bg-clip-text"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, #C8965A, #E0B870, #C8965A)",
+              }}
+            >
+              Heavy Fabrication.
+            </span>{" "}
+            Trusted Manufacturing.
           </h1>
 
-          <p
-            className="text-base sm:text-lg text-white/90 font-medium max-w-xl mb-8 leading-relaxed drop-shadow animate-fade-in-up"
-            style={{ animationDelay: "0.2s" }}
-          >
-            Newborn, Kids, Maternity &amp; Family Photoshoots with Love —
-            <br className="hidden sm:block" />
-            Every smile, every milestone, beautifully preserved.
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl">
+            Delivering world-class heavy engineering, fabrication, machining and industrial solutions with 10+ years of excellence from Ahmedabad.
           </p>
 
-          <div
-            className="flex flex-wrap gap-4 animate-fade-in-up"
-            style={{ animationDelay: "0.3s" }}
-          >
+          <div className="flex flex-col sm:flex-row gap-4">
             <a
-              className="flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3.5 rounded-full font-bold text-sm hover:scale-105 hover:shadow-xl hover:shadow-pink-300/50 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-bold rounded-xl hover:bg-accent/90 transition-all duration-300 shadow-lg shine-effect text-base"
               href="#contact"
+              onClick={scrollToContact}
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
                 />
               </svg>
-              Book Now
+              Get Free Quote
             </a>
             <a
-              className="flex items-center gap-2 bg-white/85 backdrop-blur-sm text-foreground px-7 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:scale-105 hover:shadow-lg transition-all duration-300 border border-white/40"
-              href="tel:8758920027"
+              className="whatsapp-btn inline-flex items-center justify-center gap-2 px-8 py-4 text-white font-bold rounded-xl transition-all duration-300 text-base"
+              href="https://wa.me/919724584452?text=Hello%2C%20I%20would%20like%20to%20get%20a%20free%20quote%20from%20Jigtel%20Engi%20Tech."
+              rel="noopener noreferrer"
+              target="_blank"
             >
-              <svg className="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                />
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
-              Call Now
+              WhatsApp Us
             </a>
           </div>
+        </div>
 
-          <div
-            className="flex flex-wrap gap-3 mt-8 animate-fade-in-up"
-            style={{ animationDelay: "0.4s" }}
-          >
-            <span className="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/30">
-              ✓ Safe for Newborns
+        {/* Right Floating Stats */}
+        <div className="absolute bottom-16 right-6 hidden lg:flex flex-col gap-3">
+          <div className="glass-card px-5 py-3 rounded-xl flex items-center gap-4">
+            <span className="text-2xl font-extrabold text-accent">10+</span>
+            <span className="text-xs text-muted-foreground font-medium">
+              Years Experience
             </span>
-            <span className="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/30">
-              ✓ Premium Props
+          </div>
+          <div className="glass-card px-5 py-3 rounded-xl flex items-center gap-4">
+            <span className="text-2xl font-extrabold text-accent">250+</span>
+            <span className="text-xs text-muted-foreground font-medium">
+              Projects Done
             </span>
-            <span className="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/30">
-              ✓ 4.9★ Rated
+          </div>
+          <div className="glass-card px-5 py-3 rounded-xl flex items-center gap-4">
+            <span className="text-2xl font-extrabold text-accent">50+</span>
+            <span className="text-xs text-muted-foreground font-medium">
+              Industrial Clients
             </span>
           </div>
         </div>
-
-        {/* Right Glassmorphism Stat Cards */}
-        <div className="lg:w-72 xl:w-80 flex-shrink-0 flex lg:flex-col justify-center gap-4 px-6 lg:px-6 pb-16 lg:pb-0 lg:py-24 lg:border-l border-white/20">
-          <div
-            className="flex-1 lg:flex-none bg-white/25 backdrop-blur-md border border-white/30 rounded-2xl p-5 lg:p-6 flex flex-col gap-1 reveal active"
-            style={{ transitionDelay: "0ms" }}
-          >
-            <span className="text-2xl mb-1">📸</span>
-            <span className="text-2xl lg:text-3xl font-extrabold text-white drop-shadow">
-              500+
-            </span>
-            <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
-              Sessions Done
-            </span>
-          </div>
-
-          <div
-            className="flex-1 lg:flex-none bg-white/25 backdrop-blur-md border border-white/30 rounded-2xl p-5 lg:p-6 flex flex-col gap-1 reveal active"
-            style={{ transitionDelay: "100ms" }}
-          >
-            <span className="text-2xl mb-1">⭐</span>
-            <span className="text-2xl lg:text-3xl font-extrabold text-white drop-shadow">
-              4.9★
-            </span>
-            <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
-              Google Rating
-            </span>
-          </div>
-
-          <div
-            className="flex-1 lg:flex-none bg-white/25 backdrop-blur-md border border-white/30 rounded-2xl p-5 lg:p-6 flex flex-col gap-1 reveal active"
-            style={{ transitionDelay: "200ms" }}
-          >
-            <span className="text-2xl mb-1">🎨</span>
-            <span className="text-2xl lg:text-3xl font-extrabold text-white drop-shadow">
-              8 Yrs
-            </span>
-            <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
-              Experience
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-24 lg:bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            aria-label={`Go to slide ${index + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              index === currentSlide ? "w-8 bg-white" : "w-2 bg-white/40"
-            }`}
-          />
-        ))}
       </div>
     </section>
   );

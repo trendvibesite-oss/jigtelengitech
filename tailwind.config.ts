@@ -39,7 +39,8 @@ const config: Config = {
         sans: ["var(--font-plus-jakarta-sans)", "Arial", "sans-serif"],
       },
       borderRadius: {
-        lg: "var(--radius)",
+        DEFAULT: "var(--radius)",
+        xl: "var(--radius)",
       },
     },
   },
