@@ -9,7 +9,7 @@ const testimonials = [
     initials: "RM",
     name: "Rajesh Mehta",
     role: "Plant Manager",
-    company: "Welspun Corp Ltd, Anjar",
+    company: "Narmada Pipes Ltd, Bharuch",
   },
   {
     quote:
